@@ -1,3 +1,9 @@
+# Help v1.0.1 r8.1 (9 Dec 2026)
+
+- Translated pages no longer show Chrome's “Translate this page?” prompt (English pages still can be translated, for languages not ready yet).
+- Browsers load the new script and style after each release (version on their links).
+- Page titles in each language.
+
 # Help v1.0.1 r8 (9 Dec 2026) — languages, batch 1
 
 - The help in 6 more languages: हिन्दी, বাংলা, Español, Français, Deutsch, Português (· beta until a person checks it). Our own full translation (no machine translation), with the button names the extension itself uses.

@@ -166,7 +166,13 @@ os.makedirs(f'{OUT}/tools/i18n', exist_ok=True)
 for L in DONE[1:]: shutil.copy(f'/home/claude/help/i18n_help/tm/{L}.json', f'{OUT}/tools/i18n/{L}.json')
 open(f'{OUT}/SCREENSHOTS.md', 'w').write('# Help screenshots (v1.0.1)\n\nMade by Claude from the real extension with a made-up Demo profile (1280 × 860, English, light) — `tools/shots2.py` and `tools/crop2.py`. You don’t need to take any.\n\n' +
     '\n'.join(f'- `en/img/{n}`' for n in sorted(os.listdir(f'{OUT}/en/img'))) + '\n')
-open(f'{OUT}/HELP-CHANGES.md', 'w').write(f'''# Help {VER} r8 (9 Dec 2026) — languages, batch 1
+open(f'{OUT}/HELP-CHANGES.md', 'w').write(f'''# Help {VER} r8.1 (9 Dec 2026)
+
+- Translated pages no longer show Chrome's “Translate this page?” prompt (English pages still can be translated, for languages not ready yet).
+- Browsers load the new script and style after each release (version on their links).
+- Page titles in each language.
+
+# Help {VER} r8 (9 Dec 2026) — languages, batch 1
 
 - The help in 6 more languages: हिन्दी, বাংলা, Español, Français, Deutsch, Português (· beta until a person checks it). Our own full translation (no machine translation), with the button names the extension itself uses.
 - Every screenshot retaken in each language (the extension switched to that language, same Demo profile).
@@ -186,6 +192,22 @@ open(f'{OUT}/HELP-CHANGES.md', 'w').write(f'''# Help {VER} r8 (9 Dec 2026) — l
 - noindex on every page during the trial: remove it on launch day.
 - Accessibility: 0 issues (axe-core), light and dark.
 ''')
+
+# r8.1: translated pages say “don't offer Google Translate” (English stays translatable for languages not ready yet);
+# a version on the script and style links so browsers load the new ones after each release
+AV = 'r8.1'
+for d, _, fs in os.walk(OUT):
+    for f in fs:
+        if not f.endswith('.html'): continue
+        p = os.path.join(d, f); T = open(p).read(); L = os.path.relpath(d, OUT).split(os.sep)[0]
+        T = T.replace('v1.0.1 r8</b>', f'v1.0.1 {AV}</b>').replace(' (r8) ·', f' ({AV}) ·')
+        T = T.replace('assets/help.js"', f'assets/help.js?v={AV}"').replace('assets/style.css"', f'assets/style.css?v={AV}"')
+        if L in DONE[1:]:
+            T, n = re.subn(r'<html(?![^>]*translate=)([^>]*)>', r'<html translate="no"\1>', T, count=1); assert n == 1, p
+            hw = re.search(r'<small>(.*?)</small>', tm_load(L)['segments'].get(next(k for k in tm_load(L)['segments'] if 'class="brand"' in k), '')).group(1)
+            T = T.replace('<title>BonAutoFillPage Help', f'<title>BonAutoFillPage {hw}' if L not in ('es', 'fr', 'pt') else f'<title>BonAutoFillPage · {hw}')
+            T, n = re.subn(r'(<meta charset="utf-8"/?>)', r'\1<meta name="google" content="notranslate">', T, count=1); assert n == 1, p
+        open(p, 'w').write(T)
 
 # zip
 Z = os.environ.get('HELPZIP', '/tmp/help-build.zip')
