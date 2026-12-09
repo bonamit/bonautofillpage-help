@@ -3,8 +3,9 @@
 <title>BonAutoFillPage Help</title><meta http-equiv="refresh" content="1; url=en/index.html"></head>
 <body style="font:16px system-ui,sans-serif;padding:40px">
 <script>
-// One folder per language (en/, …). Only English exists yet; others will join with the same file names.
-var langs=['en'], want=(navigator.languages||[navigator.language||'en']).map(function(l){ return l.slice(0,2).toLowerCase(); });
+// One folder per language (en/, hi/, …), all with the same file names.
+var langs=["en", "hi", "bn", "es", "fr", "de", "pt"], want=(navigator.languages||[navigator.language||'en']).map(function(l){ return l.slice(0,2).toLowerCase(); });
+try{ var mine=localStorage.getItem('bon-help-lang'); if(mine) want.unshift(mine); }catch(x){}
 var pick=want.filter(function(l){ return langs.indexOf(l)>-1; })[0]||'en';
 location.replace(pick+'/index.html'+location.hash);
 </script>

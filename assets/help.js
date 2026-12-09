@@ -1,3 +1,5 @@
+var HL=window.HL||{}; function T(s){ return HL[s]||s; }
+
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('.tab')), btns=[].slice.call(document.querySelectorAll('.tb')), res=document.getElementById('res'), q=document.getElementById('q');
   document.querySelectorAll('img[data-missing]').forEach(function(i){var f=i.closest('figure');if(f)f.remove();});
@@ -44,7 +46,7 @@
     var words=norm(q.value).split(/\s+/).filter(Boolean);
     if(!words.length){ res.hidden=true; return; }
     var hits=rank(words, idx.filter(function(x){return words.every(function(w){return x.text.indexOf(w)>-1 || syns(w).some(function(a){return hasWord(x.text,a);});});}));
-    res.innerHTML='<p class="kicker">'+hits.length+' result'+(hits.length===1?'':'s')+'</p>'+hits.map(function(h,i){return '<a href="#'+h.t+'" data-hit="'+i+'"><b>'+h.title+'</b><br><small>'+h.name+'</small></a>';}).join('');
+    res.innerHTML='<p class="kicker">'+hits.length+(hits.length===1?T(' result'):T(' results'))+'</p>'+hits.map(function(h,i){return '<a href="#'+h.t+'" data-hit="'+i+'"><b>'+h.title+'</b><br><small>'+h.name+'</small></a>';}).join('');
     res.hidden=false; res._hits=hits;
   });
   // r3: the search words stay highlighted in the section you open: “3 matches · ↑ ↓ · ✕”; cleared by a new search, another tab or Esc
@@ -63,8 +65,8 @@
       if(last<n.data.length) f.appendChild(document.createTextNode(n.data.slice(last))); n.parentNode.replaceChild(f, n); });
     if(!marks.length) return;
     var bar=document.createElement('div'); bar.id='qbar'; bar.className='qbar'; bar.setAttribute('role','status');
-    bar.innerHTML='<button type="button" class="back" data-q="back" title="Back to the search results">← Back to results ('+(res._hits?res._hits.length:0)+')</button><span><b>'+marks.length+'</b> match'+(marks.length===1?'':'es')+' for “'+words.join(' ').replace(/[<>&]/g,'')+'”</span>'+
-      '<button type="button" data-q="-1" title="Previous match" aria-label="Previous match">↑</button><button type="button" data-q="1" title="Next match" aria-label="Next match">↓</button><button type="button" data-q="0" title="Clear the highlights (Esc)" aria-label="Clear the highlights">✕</button>';
+    bar.innerHTML='<button type="button" class="back" data-q="back" title="'+T('Back to the search results')+'">← '+T('Back to results')+' ('+(res._hits?res._hits.length:0)+')</button><span><b>'+marks.length+'</b>'+(marks.length===1?T(' match'):T(' matches'))+T(' for “')+words.join(' ').replace(/[<>&]/g,'')+'”</span>'+
+      '<button type="button" data-q="-1" title="'+T('Previous match')+'" aria-label="'+T('Previous match')+'">↑</button><button type="button" data-q="1" title="'+T('Next match')+'" aria-label="'+T('Next match')+'">↓</button><button type="button" data-q="0" title="'+T('Clear the highlights (Esc)')+'" aria-label="'+T('Clear the highlights')+'">✕</button>';
     body.insertBefore(bar, body.firstChild); mi=0; step(0);
   }
   function step(dir){ if(!marks.length) return; marks[mi].classList.remove('cur'); mi=(mi+dir+marks.length)%marks.length; marks[mi].classList.add('cur');
@@ -100,9 +102,13 @@
   // r5: 🔗 on each topic copies a link that opens it
   function toast(m){ var t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.textContent=m; document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2200); }
   document.querySelectorAll('details.sec[id]').forEach(function(d){ var s=d.querySelector('summary'); if(!s||!d.querySelector('.sb')||d.querySelector('.tlink')) return;
-    var b=document.createElement('button'); b.type='button'; b.className='tlink'; b.textContent='🔗 Link'; b.title='Copy a link to this topic'; b.setAttribute('aria-label','Copy a link to the topic “'+s.textContent.trim()+'”');
+    var b=document.createElement('button'); b.type='button'; b.className='tlink'; b.textContent=T('🔗 Link'); b.title=T('Copy a link to this topic'); b.setAttribute('aria-label',T('Copy a link to the topic “')+s.textContent.trim()+'”');
     b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); var u=location.href.split('#')[0]+'#'+d.id;
-      var done=function(){ toast('Link copied'); }; try{ navigator.clipboard.writeText(u).then(done, function(){ prompt('Copy this link:', u); }); }catch(x){ prompt('Copy this link:', u); } });
+      var done=function(){ toast(T('Link copied')); }; try{ navigator.clipboard.writeText(u).then(done, function(){ prompt(T('Copy this link:'), u); }); }catch(x){ prompt(T('Copy this link:'), u); } });
     var w=document.createElement('div'); w.className='tlw'; w.appendChild(b); var sb=d.querySelector('.sb'); sb.insertBefore(w, sb.firstChild); });
   route();
 })();
+
+(function(){ var sel=document.getElementById('lang'); if(!sel) return;
+  sel.addEventListener('change', function(){ var l=sel.value; try{ localStorage.setItem('bon-help-lang', l); }catch(x){}
+    var page=(location.pathname.split('/').pop()||'index.html'); location.href='../'+l+'/'+page+location.hash; }); })();

@@ -21,4 +21,15 @@ one("'See Contact below; describe the page and what you expected. Never send pas
 one('<span class="vchip">Help <b>v1.0.1 r5</b></span>', '<span class="vchip">Help <b>v1.0.1 r7</b></span>')
 assert 'bonautofillpage-help/issues' not in S
 S = S.replace('BonAutoFillPage v1.9.5 r1 help', 'BonAutoFillPage v1.0.1 help (r7)')
+# r7: the extension starts at 1.0.x for users, so the old “since v1.9.x” marks in the topics go (Version history keeps them, hidden)
+for a, b in [('<p><b>v1.9.6.</b> Keys act where you are', '<p>Keys act where you are'), ('<p><b>v1.9.6.</b> Folders open and close', '<p>Folders open and close'), ('<b>v1.9.6 · Edit what you see.</b>', '<b>Edit what you see.</b>')]:
+  one(a, b)
+import re as _re
+S, n = _re.subn(r'<li>Items made before v1\.9\.3 show a created time marked <i>about</i>\.</li>', '', S); assert n == 1
+
+# r7: privacy text — the right version, and a working Contact link (also on the standalone privacy page)
+one('(6 Dec 2026, version 1.0). Questions: see Contact.', '(6 Dec 2026, version 1.0.1). Questions: see <a href="#faq--contact">Contact</a>.')
+
+S = S.replace('This help site is in English for now; more languages will follow.', 'This help is also available in other languages: choose one at the top of the page.')
+S = S.replace('Help <b>v1.0.1 r7</b>', 'Help <b>v1.0.1 r8</b>').replace('Updated 6 Dec 2026', 'Updated 9 Dec 2026').replace('v1.0.1 help (r7)', 'v1.0.1 help (r8)')
 open('/home/claude/help/new6.html', 'w').write(S); print('ok')
