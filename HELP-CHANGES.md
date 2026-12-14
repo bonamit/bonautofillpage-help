@@ -1,3 +1,16 @@
+# Help v1.0.2 r10 (14 Dec 2026) — for extension 1.0.2
+
+- Versions: extension v1.0.2, help v1.0.2 r10 (header, footer, privacy page, PDFs).
+- ❓ Help ▾ topic: the menu lists Help for this screen, Keyboard shortcuts, Getting started, Help in your language, About (“what’s new” was removed from the menu in an earlier version).
+- Works with 1.0.2’s ❓ Help: each screen opens its own topic (e.g. #manager--page) in the extension’s language.
+
+# Help v1.0.1 r9 (14 Dec 2026) — live on the Chrome Web Store
+
+- BonAutoFillPage 1.0.1 is on the Chrome Web Store: “Love it? ⭐ Rate us” now links to its reviews page, in every language.
+- Search engines may now list the help (noindex removed).
+- Settings → Language says 18 languages (English + 17), as the store lists.
+- “Updated 14 Dec 2026” on every page.
+
 # Help v1.0.1 r8.3 (11 Dec 2026) — languages, batch 3 (all 17 done)
 
 - 6 more languages: 日本語, 한국어, मराठी, தமிழ், తెలుగు, العربية (· beta until a person checks it). The help now comes in all 17 languages of the extension.
@@ -32,5 +45,5 @@
 - 💎 Pro banner: “Pro is free — enjoy it all now.” · “⭐ Rate us” appears once the Chrome Web Store link is set (tools/part7.py, STORE).
 - en/privacy.html: the privacy policy on its own page — use its address in the Chrome Web Store.
 - The old page addresses (manager.html, saving.html …) still open the right tab.
-- noindex on every page during the trial: remove it on launch day.
+- Search engines may list the help (noindex removed on launch day, 14 Dec 2026).
 - Accessibility: 0 issues (axe-core), light and dark.

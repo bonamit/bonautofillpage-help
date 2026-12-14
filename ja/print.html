@@ -3,10 +3,9 @@
 <html translate="no" dir="ltr" lang="ja">
 <head>
 <meta charset="utf-8"/><meta name="google" content="notranslate">
-<meta name="robots" content="noindex">
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>BonAutoFillPage ヘルプ · 印刷用ガイド</title>
-<link rel="stylesheet" href="../assets/style.css?v=r8.3">
+<link rel="stylesheet" href="../assets/style.css?v=r10">
 <style>.tabs,.search,.theme,.promo,.exp,.tlw,.qbar,#res,.lang{display:none!important}section.tab{margin-bottom:24px}
 @media print{section.tab{break-before:page}section.tab:first-of-type{break-before:auto}.pdf{display:none}}
 .pnote{max-width:980px;margin:16px auto 0;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--accent) 10%,var(--card));font-size:15px}</style>
@@ -15,7 +14,7 @@
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
-<header class="top"><a class="brand" data-go="start" href="#start"><img src="img/logo-5a76f5.png" alt="" height="28" width="28"/><span>BonAutoFillPage <small>ヘルプ</small></span></a><div class="vbar"><span class="vchip">拡張機能 <b>v1.0.1</b></span><span class="vchip">ヘルプ <b>v1.0.1 r8.3</b></span><span class="vchip">2026年12月9日更新</span></div>
+<header class="top"><a class="brand" data-go="start" href="#start"><img src="img/logo-5a76f5.png" alt="" height="28" width="28"/><span>BonAutoFillPage <small>ヘルプ</small></span></a><div class="vbar"><span class="vchip">拡張機能 <b>v1.0.2</b></span><span class="vchip">ヘルプ <b>v1.0.2 r10</b></span><span class="vchip">2026年12月14日更新</span></div>
 <label class="search"><span class="vh">ヘルプを検索</span><input autocomplete="off" id="q" placeholder="ヘルプを検索…" type="search"/></label>
 <div class="tools">
 <div aria-label="テーマ" class="theme" role="group"><button aria-label="ライトテーマ" data-th="light" title="ライト" type="button">☀️</button><button aria-label="ダークテーマ" data-th="dark" title="ダーク" type="button">🌙</button><button aria-label="自動テーマ、コンピューターに合わせる" data-th="auto" title="自動：コンピューターに合わせる" type="button">🌓</button></div>
@@ -25,7 +24,7 @@
 </header>
 <nav aria-label="ヘルプの項目" class="tabs"><div aria-label="ヘルプの項目" role="tablist" style="display:contents"><button class="tb" data-go="start" role="tab" style="--pc:#0071e3" type="button">🧭 はじめに</button><button class="tb" data-go="saving" role="tab" style="--pc:#af52de" type="button">💾 ページを保存する</button><button class="tb" data-go="filling" role="tab" style="--pc:#34c759" type="button">✍️ ページに入力する</button><button class="tb" data-go="manager" role="tab" style="--pc:#5e5ce6" type="button">🗂️ マネージャー</button><button class="tb" data-go="profiles" role="tab" style="--pc:#ff9f0a" type="button">🔐 プロファイル・ロック・バックアップ</button><button class="tb" data-go="advanced" role="tab" style="--pc:#30b0c7" type="button">💎 Pro 機能</button><button class="tb" data-go="privacy" role="tab" style="--pc:#8e8e93" type="button">🛡️ プライバシー</button><button class="tb" data-go="faq" role="tab" style="--pc:#ff375f" type="button">💬 よくある質問とサポート</button></div></nav>
 <aside aria-label="💎 Pro は無料" class="promo"><span aria-hidden="true" class="gem">💎</span><div><b>Pro は無料です。今すぐすべてお使いください。</b>
-<p>作成したものはすべて、ずっとあなたのものです。将来 Pro はサブスクリプションになるかもしれませんし、十分多くの人の役に立つなら、ずっと無料のままかもしれません。<span class="love" hidden=""> 気に入りましたか？ <a class="rate" hidden="" href="" rel="noopener" target="_blank">⭐ 評価する</a></span></p></div></aside>
+<p>作成したものはすべて、ずっとあなたのものです。将来 Pro はサブスクリプションになるかもしれませんし、十分多くの人の役に立つなら、ずっと無料のままかもしれません。<span class="love"> 気に入りましたか？ <a class="rate" href="https://chromewebstore.google.com/detail/bonautofillpage/dfdelemhechdhijfnbieaebelbpbdlca/reviews" rel="noopener" target="_blank">⭐ 評価する</a></span></p></div></aside>
 <p class="pnote no-print">PDF を保存するには：<kbd>Ctrl</kbd> + <kbd>P</kbd> → 送信先 <b>PDF に保存</b> → 詳細設定：<b>背景のグラフィック</b> をオン → ヘルプのフォルダ（<code>index.html</code> の隣）に <b>BonAutoFillPage-Help-ja.pdf</b> として保存。</p>
 <div class="wrap" id="main" role="main">
 <div class="res" hidden="" id="res"></div>
@@ -178,7 +177,7 @@
 <li>ロック中のプロファイルは、名前、色、ロック状態だけを表示します。</li>
 </ul></div></details><details class="sec" id="manager--undo"><summary><span class="st">元に戻すと履歴</span></summary><div class="sb"><ul>
 <li><kbd>Ctrl</kbd> + <kbd>Z</kbd> で元に戻します。↩ / ↪ の横の ▾ に最近の操作が並ぶので、1 つだけ元に戻したりやり直したりできます。</li>
-<li>上部バーの <b>❓ ヘルプ ▾</b>：この画面のヘルプ、キーボードショートカット、はじめに、新機能、情報。</li>
+<li>上部バーの <b>❓ ヘルプ ▾</b>：この画面のヘルプ、キーボードショートカット、はじめに、あなたの言語のヘルプ、情報。</li>
 <li><b>使用</b> のチェック：行を編集（✏️、ダブルクリック、F2）してオン・オフ。クリックのステップも同じです。複数行：右クリック → <b>入力時にこれらを使わない</b>。使わない行は薄く斜体で表示されます。</li>
 <li><b>🕘 ページの履歴</b> には、各ページの直近 10 版が残ります。</li>
 </ul></div></details>
@@ -259,7 +258,7 @@
 <li><b>ゆっくり入力：</b>入力中にチェックするサイトのために、1 文字ずつ入力します。</li>
 <li><b>ポップアップを自動で閉じる：</b>お知らせの × や「閉じる」を押します（「同意する」や「承諾」は決して押しません）。</li>
 <li><b>毎年知らせる：</b>毎年更新するフォームのためのリマインダー。</li>
-</ul></div></details></section><section class="tab" data-tab="privacy" hidden="" id="tab-privacy" style="--pc:#8e8e93"><p class="kicker">🛡️ プライバシー</p><h1>プライバシーポリシー</h1><p class="lead">保存したフォームはお使いのデバイスに、あなたのパスワードで暗号化されて残ります。私たちが見ることはありません。</p><p class="updated">対象：BonAutoFillPage v1.0.1 · 最終更新 2026年12月6日 · 発行者：Bon’Mitra Tech Labs</p><div class="exp"><button data-x="1" type="button">すべて開く</button><button data-x="0" type="button">すべて閉じる</button></div><details class="sec" id="privacy--stored" open=""><summary><span class="st">何を、どこに保存するか</span></summary><div class="sb"><p>保存するものすべて（ウェブアドレス、項目名、値、メモ、自分の情報、情報カード、設定）は
+</ul></div></details></section><section class="tab" data-tab="privacy" hidden="" id="tab-privacy" style="--pc:#8e8e93"><p class="kicker">🛡️ プライバシー</p><h1>プライバシーポリシー</h1><p class="lead">保存したフォームはお使いのデバイスに、あなたのパスワードで暗号化されて残ります。私たちが見ることはありません。</p><p class="updated">対象：BonAutoFillPage v1.0.2 · 最終更新 2026年12月6日 · 発行者：Bon’Mitra Tech Labs</p><div class="exp"><button data-x="1" type="button">すべて開く</button><button data-x="0" type="button">すべて閉じる</button></div><details class="sec" id="privacy--stored" open=""><summary><span class="st">何を、どこに保存するか</span></summary><div class="sb"><p>保存するものすべて（ウェブアドレス、項目名、値、メモ、自分の情報、情報カード、設定）は
 <b>お使いのデバイスのブラウザの中だけ</b>に、プロファイルのパスワードか PIN から作った鍵で暗号化（AES-GCM）して保存されます。
 パスワード、PIN、回復キーがなければ、私たちを含め誰も読めません。</p></div></details><details class="sec" id="privacy--sent"><summary><span class="st">デバイスの外に出るもの</span></summary><div class="sb"><p><b>何もありません。</b>BonAutoFillPage にはアカウントもログインも、分析、追跡、広告もなく、データをどこにも送りません。
 ページを読むのは、あなたがそれを保存、記録、入力している間（バーがページに出ている間）だけで、読んだものはデバイスに残ります。
@@ -289,13 +288,13 @@ CSV にはパスワードが平文で入っているので、インポート後�
 <li><code>chrome://</code> のページやウェブストアでは拡張機能は動きません。通常のウェブページを使ってください。</li>
 </ul></div></details><details class="sec" id="faq--forgot"><summary><span class="st">パスワードを忘れた</span></summary><div class="sb"><p>回復キー（プロファイル作成時に表示）か、設定していれば回復用の質問の答えでロックを解除し、新しいパスワードを決めます。どれもなければ、
 プロファイルは開けません。それが安全を守る仕組みです。バックアップも同じパスワードで暗号化されているので役に立ちません。</p></div></details><details class="sec" id="faq--banking"><summary><span class="st">銀行のサイトでも安全？</span></summary><div class="sb"><p>データはデバイス上で暗号化され、値は点で表示され、機密の項目では PIN を求めることができ、偽サイトの警告が
-入力前にアドレスを確認します。それでも、アドレスバーは必ずご自身で確認し、席を離れるときはプロファイルをロックしてください。</p></div></details><details class="sec" id="faq--browsers"><summary><span class="st">どのブラウザで使える？</span></summary><div class="sb"><p>Chrome、Edge、その他の Chromium ベースのブラウザ。Firefox 版と Safari 版も予定しています。</p></div></details><details class="sec" id="faq--language"><summary><span class="st">言語を変える</span></summary><div class="sb"><p>⚙ 設定 → <b>言語</b>：17 言語、または <b>自動 (ブラウザの言語)</b>。ツールチップでは、あなたの言語の下に英語も表示できます
+入力前にアドレスを確認します。それでも、アドレスバーは必ずご自身で確認し、席を離れるときはプロファイルをロックしてください。</p></div></details><details class="sec" id="faq--browsers"><summary><span class="st">どのブラウザで使える？</span></summary><div class="sb"><p>Chrome、Edge、その他の Chromium ベースのブラウザ。Firefox 版と Safari 版も予定しています。</p></div></details><details class="sec" id="faq--language"><summary><span class="st">言語を変える</span></summary><div class="sb"><p>⚙ 設定 → <b>言語</b>：18 言語、または <b>自動 (ブラウザの言語)</b>。ツールチップでは、あなたの言語の下に英語も表示できます
 （<b>ツールチップに英語も表示</b>）。このヘルプは他の言語でも読めます。ページ上部で言語を選んでください。</p></div></details><details class="sec" id="faq--new-pc"><summary><span class="st">新しいコンピューターに移る</span></summary><div class="sb"><p>古いコンピューターでバックアップをエクスポートし、新しいコンピューターに BonAutoFillPage をインストールして、⚙ 設定 → <b>バックアップをインポート</b>。各プロファイルのパスワードが必要です。</p></div></details><details class="sec" id="faq--contact"><summary><span class="st">連絡先</span></summary><div class="sb"><p>BonAutoFillPage が役に立った、またはアイデアがありますか？いちばん良い伝え方は、Chrome ウェブストアのページの <b>レビュー</b> 欄です。レビューはすべて読んでいます。</p>
 <p>拡張機能内の非公開の <b>フィードバックを送信</b> フォームは、今後のバージョンで追加します。</p>
 <div class="note warn"><b>大切なこと</b><p>レビューやメッセージには、パスワード、フォームの値、バックアップファイルを決して含めないでください。</p></div></div></details></section><template id="removed-versions"></template>
 </div>
-<footer class="foot2"><img src="img/bon-mitra-tech-labs.png" alt="Bon’Mitra Tech Labs"/><span>BonAutoFillPage v1.0.1 ヘルプ (r8.3) · © 2026 Bon’Mitra Tech Labs</span></footer>
-<script src="../assets/help.js?v=r8.3"></script>
+<footer class="foot2"><img src="img/bon-mitra-tech-labs.png" alt="Bon’Mitra Tech Labs"/><span>BonAutoFillPage v1.0.2 ヘルプ (r10) · © 2026 Bon’Mitra Tech Labs</span></footer>
+<script src="../assets/help.js?v=r10"></script>
 <script>
 // print.html: the whole help on one page for Ctrl+P → Save as PDF (file name: BonAutoFillPage-Help-en.pdf)
 // Every section stays shown: a click on a contents link or the logo, or an address with #…, must not narrow it to one tab

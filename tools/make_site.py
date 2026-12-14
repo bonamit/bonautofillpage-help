@@ -81,7 +81,6 @@ def build(lang):
   S = S.replace(css.group(0), '<link rel="stylesheet" href="../assets/style.css">' + page_words(lang)).replace('<script>' + js[0] + '</script>', '<script src="../assets/help.js"></script>')
   S = re.sub(r'<select [^>]*id="lang"[^>]*>.*?</select>', lambda m: lang_select(lang, m.group(0)), S, count=1, flags=re.S)
   # not in search engines during the trial (remove on launch day), and the PDF button works on the site
-  S = re.sub(r'<meta [^>]*name="viewport"', lambda m: '<meta name="robots" content="noindex">\n' + m.group(0), S, count=1)
   S, n = re.subn(r'<a aria-disabled="true" class="pdf" href="#" title="[^"]*">|<a class="pdf" href="#" aria-disabled="true" title="[^"]*">', f'<a class="pdf" href="../BonAutoFillPage-Help-{lang}.pdf" download title="{UI(lang, "Download the whole help as one PDF")}">', S); assert n == 1, 'PDF link'
   open(f'{OUT}/{lang}/index.html', 'w').write(S)
 
@@ -115,7 +114,6 @@ window.addEventListener('hashchange', goTo); window.addEventListener('popstate',
 <html lang="{lang}" dir="{'rtl' if lang in RTL else 'ltr'}">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BonAutoFillPage · {UI(lang, 'Privacy policy')}</title>
 <link rel="stylesheet" href="../assets/style.css">
@@ -133,7 +131,7 @@ window.addEventListener('hashchange', goTo); window.addEventListener('popstate',
          'manager': 'manager', 'profiles': 'profiles', 'advanced': 'advanced', 'steps': 'advanced', 'import-csv': 'profiles', 'faq': 'faq', 'contact': 'faq--contact', 'whats-new': 'start'}
   for name, tab in OLD.items():
       open(f'{OUT}/{lang}/{name}.html', 'w').write(f'''<!DOCTYPE html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>BonAutoFillPage Help</title>
+<html lang="{lang}"><head><meta charset="utf-8"><title>BonAutoFillPage Help</title>
 <meta http-equiv="refresh" content="0; url=index.html#{tab}"><link rel="canonical" href="index.html#{tab}"></head>
 <body><p><a href="index.html#{tab}">BonAutoFillPage Help</a></p><script>location.replace('index.html#{tab}'+(location.hash&&location.hash.length>1?'':''));</script></body></html>
 ''')
@@ -145,7 +143,7 @@ for _l, _m in MISSING.items():
   print('MISSING', _l, len(_m['segments']), 'pieces', len(_m['attrs']), 'attributes')
 # the site's front door: the visitor's language (your last choice, else the browser's, else English)
 open(f'{OUT}/index.html', 'w').write('''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BonAutoFillPage Help</title><meta http-equiv="refresh" content="1; url=en/index.html"></head>
 <body style="font:16px system-ui,sans-serif;padding:40px">
 <script>
@@ -166,7 +164,20 @@ os.makedirs(f'{OUT}/tools/i18n', exist_ok=True)
 for L in DONE[1:]: shutil.copy(f'/home/claude/help/i18n_help/tm/{L}.json', f'{OUT}/tools/i18n/{L}.json')
 open(f'{OUT}/SCREENSHOTS.md', 'w').write('# Help screenshots (v1.0.1)\n\nMade by Claude from the real extension with a made-up Demo profile (1280 × 860, English, light) — `tools/shots2.py` and `tools/crop2.py`. You don’t need to take any.\n\n' +
     '\n'.join(f'- `en/img/{n}`' for n in sorted(os.listdir(f'{OUT}/en/img'))) + '\n')
-open(f'{OUT}/HELP-CHANGES.md', 'w').write(f'''# Help {VER} r8.3 (11 Dec 2026) — languages, batch 3 (all 17 done)
+open(f'{OUT}/HELP-CHANGES.md', 'w').write(f'''# Help v1.0.2 r10 (14 Dec 2026) — for extension 1.0.2
+
+- Versions: extension v1.0.2, help v1.0.2 r10 (header, footer, privacy page, PDFs).
+- ❓ Help ▾ topic: the menu lists Help for this screen, Keyboard shortcuts, Getting started, Help in your language, About (“what’s new” was removed from the menu in an earlier version).
+- Works with 1.0.2’s ❓ Help: each screen opens its own topic (e.g. #manager--page) in the extension’s language.
+
+# Help {VER} r9 (14 Dec 2026) — live on the Chrome Web Store
+
+- BonAutoFillPage 1.0.1 is on the Chrome Web Store: “Love it? ⭐ Rate us” now links to its reviews page, in every language.
+- Search engines may now list the help (noindex removed).
+- Settings → Language says 18 languages (English + 17), as the store lists.
+- “Updated 14 Dec 2026” on every page.
+
+# Help {VER} r8.3 (11 Dec 2026) — languages, batch 3 (all 17 done)
 
 - 6 more languages: 日本語, 한국어, मराठी, தமிழ், తెలుగు, العربية (· beta until a person checks it). The help now comes in all 17 languages of the extension.
 - العربية reads right to left, with mirrored screenshots of the Manager (profiles on the right) and left / right wording to match.
@@ -200,18 +211,23 @@ open(f'{OUT}/HELP-CHANGES.md', 'w').write(f'''# Help {VER} r8.3 (11 Dec 2026) �
 - 💎 Pro banner: “Pro is free — enjoy it all now.” · “⭐ Rate us” appears once the Chrome Web Store link is set (tools/part7.py, STORE).
 - en/privacy.html: the privacy policy on its own page — use its address in the Chrome Web Store.
 - The old page addresses (manager.html, saving.html …) still open the right tab.
-- noindex on every page during the trial: remove it on launch day.
+- Search engines may list the help (noindex removed on launch day, 14 Dec 2026).
 - Accessibility: 0 issues (axe-core), light and dark.
 ''')
 
 # r8.1: translated pages say “don't offer Google Translate” (English stays translatable for languages not ready yet);
 # a version on the script and style links so browsers load the new ones after each release
-AV = 'r8.3'
+AV = 'r10'
+STORE = 'https://chromewebstore.google.com/detail/bonautofillpage/dfdelemhechdhijfnbieaebelbpbdlca/reviews'
 for d, _, fs in os.walk(OUT):
     for f in fs:
         if not f.endswith('.html'): continue
         p = os.path.join(d, f); T = open(p).read(); L = os.path.relpath(d, OUT).split(os.sep)[0]
-        T = T.replace('v1.0.1 r8</b>', f'v1.0.1 {AV}</b>').replace(' (r8) ·', f' ({AV}) ·')
+        T = T.replace('v1.0.1 r8</b>', f'v1.0.2 {AV}</b>').replace(' (r8) ·', f' ({AV}) ·')
+        # r10: the help is for extension 1.0.2 (the hidden version history keeps its v1.0.1 headings)
+        T = re.sub(r'(?<!<h3>)v1\.0\.1(?! RC| <small>)', 'v1.0.2', T)
+        T = T.replace('<span class="love" hidden="">', '<span class="love">').replace('<span class="love" hidden>', '<span class="love">').replace('<a class="rate" href="" target="_blank" rel="noopener" hidden>', f'<a class="rate" href="{STORE}" target="_blank" rel="noopener">').replace('<a class="rate" hidden="" href=""', f'<a class="rate" href="{STORE}"')
+        if L == 'en': T = T.replace('Getting started, what’s new, About.', 'Getting started, help in your language, About.').replace('Updated 9 Dec 2026', 'Updated 14 Dec 2026').replace('<b>Language</b>: 17 languages', '<b>Language</b>: 18 languages')
         T = T.replace('assets/help.js"', f'assets/help.js?v={AV}"').replace('assets/style.css"', f'assets/style.css?v={AV}"')
         if L in DONE[1:]:
             T, n = re.subn(r'<html(?![^>]*translate=)([^>]*)>', r'<html translate="no"\1>', T, count=1); assert n == 1, p
