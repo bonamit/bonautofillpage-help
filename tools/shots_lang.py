@@ -96,7 +96,7 @@ with sync_playwright() as p0:
     ts = [t for t in k.ctx.pages if t.url.startswith(B)]; pg = ts[-1] if ts else pg; size(pg); nice(pg)
     try: b = k.bar(pg, '#bpaf-bar')
     except Exception: b = ''
-    CL = part('▶ Click it'); P2 = part('Page {} of {}') + ' 2'; FS = part('✓ {} pages filled and sent', 1)
+    CL = part('▶ Click it'); P2 = part('Page {} of {}') + ' 2'; FS = max(tr('✓ {} pages filled and sent').replace('✓', '').split('{}'), key=len).strip()
     if P2 in b and CL in b and 'fill' not in got: shot(pg, 'filling'); got.add('fill')
     if 'Submit' in b and CL in b and 'ask' not in got: shot(pg, 'asks-submit'); got.add('ask')
     if '⛔' in b and 'guard' not in got: shot(pg, 'page-tried-to-send'); got.add('guard')

@@ -1,3 +1,14 @@
+# Help v1.0.1 r8.3 (11 Dec 2026) — languages, batch 3 (all 17 done)
+
+- 6 more languages: 日本語, 한국어, मराठी, தமிழ், తెలుగు, العربية (· beta until a person checks it). The help now comes in all 17 languages of the extension.
+- العربية reads right to left, with mirrored screenshots of the Manager (profiles on the right) and left / right wording to match.
+- Same full translation, screenshots and one PDF per language; button names match the extension in each language.
+
+# Help v1.0.1 r8.2 (11 Dec 2026) — languages, batch 2
+
+- 5 more languages: Italiano, Bahasa Indonesia, Türkçe, Tiếng Việt, Русский (· beta until a person checks it). Same full translation and screenshots in each language, one PDF each.
+- Sample checks (40 key safety and privacy sentences per language) on batches 1 and 2: 8 wordings fixed in batch 1 (e.g. “Setting it back to Ask is always free” now says it needs no password or PIN), 2 in batch 2.
+
 # Help v1.0.1 r8.1 (9 Dec 2026)
 
 - Translated pages no longer show Chrome's “Translate this page?” prompt (English pages still can be translated, for languages not ready yet).

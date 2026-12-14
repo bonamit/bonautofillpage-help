@@ -75,7 +75,7 @@ def build(lang):
   assert 'data:image' not in S, 'a picture left inline'
 
   # styles and script → assets
-  css = re.search(r'<style>(.*?)</style>', S, re.S); open(f'{OUT}/assets/style.css', 'w').write(css.group(1).strip().replace('content:"  ✓ opened"', 'content:var(--opened,"  ✓ opened")') + '\n')
+  css = re.search(r'<style>(.*?)</style>', S, re.S); open(f'{OUT}/assets/style.css', 'w').write(css.group(1).strip().replace('content:"  ✓ opened"', 'content:var(--opened,"  ✓ opened")').replace('.skip{position:absolute;left:-999px}', '.skip{position:absolute;inset-inline-start:12px;top:-999px}').replace('.skip:focus{left:12px;top:12px', '.skip:focus{top:12px').replace('border-left', 'border-inline-start') + '\n[dir=rtl] .sec>summary::before{transform:scaleX(-1)}\n[dir=rtl] .sec[open]>summary::before{transform:rotate(-90deg)}' + '\n')
   js = re.findall(r'<script>(.*?)</script>', S, re.S); assert len(js) == 1; BLK = "if(e.target.closest('.pdf')) e.preventDefault();"; assert BLK in js[0]  # the preview blocks the PDF link (no PDF there); the site must not
   if lang == 'en': open(f'{OUT}/assets/help.js', 'w').write(js_i18n(js[0].replace(BLK, "var pf=e.target.closest('.pdf'); if(pf && pf.getAttribute('href')==='#') e.preventDefault();")).strip() + '\n')
   S = S.replace(css.group(0), '<link rel="stylesheet" href="../assets/style.css">' + page_words(lang)).replace('<script>' + js[0] + '</script>', '<script src="../assets/help.js"></script>')
@@ -166,7 +166,18 @@ os.makedirs(f'{OUT}/tools/i18n', exist_ok=True)
 for L in DONE[1:]: shutil.copy(f'/home/claude/help/i18n_help/tm/{L}.json', f'{OUT}/tools/i18n/{L}.json')
 open(f'{OUT}/SCREENSHOTS.md', 'w').write('# Help screenshots (v1.0.1)\n\nMade by Claude from the real extension with a made-up Demo profile (1280 × 860, English, light) — `tools/shots2.py` and `tools/crop2.py`. You don’t need to take any.\n\n' +
     '\n'.join(f'- `en/img/{n}`' for n in sorted(os.listdir(f'{OUT}/en/img'))) + '\n')
-open(f'{OUT}/HELP-CHANGES.md', 'w').write(f'''# Help {VER} r8.1 (9 Dec 2026)
+open(f'{OUT}/HELP-CHANGES.md', 'w').write(f'''# Help {VER} r8.3 (11 Dec 2026) — languages, batch 3 (all 17 done)
+
+- 6 more languages: 日本語, 한국어, मराठी, தமிழ், తెలుగు, العربية (· beta until a person checks it). The help now comes in all 17 languages of the extension.
+- العربية reads right to left, with mirrored screenshots of the Manager (profiles on the right) and left / right wording to match.
+- Same full translation, screenshots and one PDF per language; button names match the extension in each language.
+
+# Help {VER} r8.2 (11 Dec 2026) — languages, batch 2
+
+- 5 more languages: Italiano, Bahasa Indonesia, Türkçe, Tiếng Việt, Русский (· beta until a person checks it). Same full translation and screenshots in each language, one PDF each.
+- Sample checks (40 key safety and privacy sentences per language) on batches 1 and 2: 8 wordings fixed in batch 1 (e.g. “Setting it back to Ask is always free” now says it needs no password or PIN), 2 in batch 2.
+
+# Help {VER} r8.1 (9 Dec 2026)
 
 - Translated pages no longer show Chrome's “Translate this page?” prompt (English pages still can be translated, for languages not ready yet).
 - Browsers load the new script and style after each release (version on their links).
@@ -195,7 +206,7 @@ open(f'{OUT}/HELP-CHANGES.md', 'w').write(f'''# Help {VER} r8.1 (9 Dec 2026)
 
 # r8.1: translated pages say “don't offer Google Translate” (English stays translatable for languages not ready yet);
 # a version on the script and style links so browsers load the new ones after each release
-AV = 'r8.1'
+AV = 'r8.3'
 for d, _, fs in os.walk(OUT):
     for f in fs:
         if not f.endswith('.html'): continue
